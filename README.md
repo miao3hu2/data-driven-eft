@@ -28,6 +28,8 @@ $$
 
 This is all we need to know about Mori-Zwanzig formalism. The project looks particularly the case where the projection $\mathcal{P}$ transforms a state vector $u(t, x)$ on a fine grid into a state vector $u(t, \hat{x})$ on a coarser grid. This projection amounts to place a sharp cutoff on the Fourier modes of the original state vector. On the coarser grid, we also adopt Koopman operator theory for describing the dynamics so that the important question for us is what are the important (or relevant) observables on the coarser grid. Discovery of these observables is then where we think that a large language model can do smartly and automatically. 
 
+There are two ways to use llm to discover these observables in the project: (i) real-time reinforcement learning for rewarding good answers, see the pipeline in `notebooks/02_llm_pipeline`, and (ii) adapted llm-sr method from `deep-symbolic-mathematics/LLM-SR`, see the pipeline in `notebooks/03_llm_sr`. The first method can run on small language model but it is quite expensive and we have not yet make it well behaved so far. The second method replies on the prior knowledge of language model so its performance is better on large language model and several okay answers can already be discovered if one call the model through an online api. However, both methods require a good reward function. We plan to freeze the development of the coding for this project for a while and focus on understanding what makes a reward function good. 
+
 ## Example
 
 Here we show how Mori-Zwanzig's effective theory with a good choice of basis is going to help simulations of 1D Burgers' equation, 
